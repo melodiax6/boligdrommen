@@ -1,0 +1,153 @@
+{
+	"version": "2.0",
+	"class": "dataset",
+	"label": "07221: Prisindeks for brukte boliger, etter region, boligtype og kvartal",
+	"source": "Statistisk sentralbyrå",
+	"updated": "2026-10-12T06:00:00Z",
+	"link": {
+		"related": [
+			{
+				"extension": {
+					"relation": "statistics-homepage",
+					"category": null,
+					"metaid": "KORTNAVN:bpi"
+				},
+				"href": "https://www.ssb.no/bpi",
+				"label": "Statistikkside",
+				"type": "text/html"
+			},
+			{
+				"extension": { "relation": "about-statistics", "category": null, "metaid": "KORTNAVN:bpi" },
+				"href": "https://www.ssb.no/bpi#om-statistikken",
+				"label": "Definisjoner og forklaringer",
+				"type": "text/html"
+			}
+		]
+	},
+	"role": { "time": ["Tid"], "metric": ["ContentsCode"] },
+	"id": ["Region", "Boligtype", "ContentsCode", "Tid"],
+	"size": [5, 4, 1, 1],
+	"dimension": {
+		"Region": {
+			"label": "region",
+			"note": [
+				"[Se liste over endringer i de regionale inndelingene](https://www.ssb.no/offentlig-sektor/kommunekatalog/endringer-i-de-regionale-inndelingene)."
+			],
+			"category": {
+				"index": { "TOTAL": 0, "001": 1, "002": 2, "003": 3, "004": 4 },
+				"label": {
+					"TOTAL": "Hele landet",
+					"001": "Oslo med Bærum",
+					"002": "Stavanger",
+					"003": "Bergen",
+					"004": "Trondheim"
+				}
+			},
+			"extension": { "elimination": true, "eliminationValueCode": "TOTAL", "show": "value" },
+			"link": {
+				"describedby": [{ "extension": { "Region": "urn:ssb:classification:klass:30" } }],
+				"related": [
+					{
+						"extension": {
+							"relation": "definitions",
+							"category": null,
+							"metaid": "urn:ssb:classification:klass:30"
+						},
+						"href": "https://www.ssb.no/klass/klassifikasjoner/30",
+						"label": "Standard for regional inndeling av bruktboligpriser - Boligprisindeks",
+						"type": "text/html"
+					}
+				]
+			}
+		},
+		"Boligtype": {
+			"label": "boligtype",
+			"category": {
+				"index": { "00": 0, "01": 1, "02": 2, "03": 3 },
+				"label": {
+					"00": "Alle boligtyper",
+					"01": "Eneboliger",
+					"02": "Småhus",
+					"03": "Blokkleiligheter"
+				}
+			},
+			"extension": { "elimination": true, "eliminationValueCode": "00", "show": "value" },
+			"link": {
+				"describedby": [{ "extension": { "Boligtype": "urn:ssb:classification:klass:40" } }],
+				"related": [
+					{
+						"extension": {
+							"relation": "definitions",
+							"category": null,
+							"metaid": "urn:ssb:classification:klass:40"
+						},
+						"href": "https://www.ssb.no/klass/klassifikasjoner/40",
+						"label": "Standard for boligtyper - Boligprisindeks",
+						"type": "text/html"
+					}
+				]
+			}
+		},
+		"ContentsCode": {
+			"label": "statistikkvariabel",
+			"category": {
+				"index": { "Boligindeks": 0 },
+				"label": { "Boligindeks": "Prisindeks for brukte boliger" },
+				"unit": { "Boligindeks": { "base": "indeks", "decimals": 1 } }
+			},
+			"extension": {
+				"elimination": false,
+				"refperiod": { "Boligindeks": "Slutten av kvartalet" },
+				"show": "value",
+				"measuringType": { "Boligindeks": "Average" },
+				"priceType": { "Boligindeks": "NotApplicable" },
+				"adjustment": { "Boligindeks": "None" },
+				"alternativeText": { "Boligindeks": "Prisindeks for brukte boliger" }
+			}
+		},
+		"Tid": {
+			"label": "kvartal",
+			"category": { "index": { "2026K3": 0 }, "label": { "2026K3": "2026K3" } },
+			"extension": { "elimination": false, "show": "code" }
+		}
+	},
+	"extension": {
+		"px": {
+			"infofile": "None",
+			"tableid": "07221",
+			"decimals": 1,
+			"official-statistics": true,
+			"aggregallowed": false,
+			"copyright": false,
+			"language": "no",
+			"contents": "07221: Prisindeks for brukte boliger,",
+			"descriptiondefault": false,
+			"heading": ["ContentsCode", "Tid"],
+			"stub": ["Region", "Boligtype"],
+			"matrix": "07221",
+			"subject-code": "pp",
+			"subject-area": "Priser og prisindekser"
+		},
+		"discontinued": null,
+		"contact": [
+			{
+				"name": "Per Medby",
+				"organization": "Statistisk sentralbyrå",
+				"phone": "90 24 11 27",
+				"mail": "pme@ssb.no",
+				"raw": "Per Medby, Statistisk sentralbyrå# +47 90 24 11 27#pme@ssb.no"
+			},
+			{
+				"name": "Anita Cecilie Dal",
+				"organization": "Statistisk sentralbyrå",
+				"phone": "91 61 16 26",
+				"mail": "acd@ssb.no",
+				"raw": "Anita Cecilie Dal, Statistisk sentralbyrå# +47 91 61 16 26#acd@ssb.no"
+			}
+		]
+	},
+	"value": [
+		158.3, 154.8, 159.2, 165.4, 170.5, 164.9, 168, 172.8, 154.9, 151.8, 157.1, 158.1, 164.4, 158.9,
+		169.6, 165.2, 144.4, 150.9, 146.5, 135.2
+	]
+}
